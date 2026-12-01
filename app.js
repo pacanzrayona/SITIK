@@ -1,10 +1,13 @@
 // load express
 const express = require('express');
+const compression = require('compression');
+
+const app = express();
+
+app.use(compression());
 // load handlebars
 const exphbs = require('express-handlebars');
 
-// instantiate express
-const app = express();
 
 // configure express to use handlebars as templating engine
 app.engine(
@@ -28,7 +31,9 @@ app.set('views',  'views');
 
 // where to find static files - css, images, js
 // this needs to be uncommented so that the css file can be found and used in the layout.hbs file
-app.use(express.static('public'));
+app.use(express.static('public', {
+    maxAge: '1d'
+}));
 
 // home page or home route
 app.get('/', (req, res) => {
@@ -63,6 +68,29 @@ app.get('/contact', (req, res) => {
     res.render('about', { state, head});
     console.log('about')
   });
+    app.get('/atuclubssocieties', (req, res) => {
+    state={about : true}
+    head={title:"ATU Clubs & Societies - Week 1"}
+    res.render('atuclubssocieties', { state, head});
+    console.log('atuclubssocieties')
+  });
+  app.get('/bootstrap', (req, res) => {
+    state={bootstrap : true}
+    head={title:"Bootstrap - Week 1"}
+    res.render('bootstrap', { state, head});
+    console.log('bootstrap')
+  });
+      // values submitted
+app.get('/valuessubmitted', (req, res) => {
+    state={valuessubmited : true}
+    console.table(req.query);
+    //console.log(json.stringify(req.query));
+    head={title:"form values"} ;
+    res.render('valuessubmitted', { state, head, data: req.query });
+    console.log('valuessubmitted')
+  });
+
+
 
 
 // Start the server

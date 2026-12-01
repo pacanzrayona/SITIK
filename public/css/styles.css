@@ -74,7 +74,7 @@ text-underline-offset:6px;
 
 .hero{
 height:450px;
-background:url("/images/hero.jpg") center center/cover no-repeat;
+background:url("images/hero.jpg") center center/cover no-repeat;
 display:flex;
 justify-content:center;
 align-items:center;
@@ -315,4 +315,14 @@ display:block;
 margin:10px 0;
 }
 
+}
+label{
+    margin-bottom:15px;
+}
+
+form {
+  width: min(100%, 600px);
+  margin: 0 auto;
+  padding: 1rem;
+  box-sizing: border-box;
 }
